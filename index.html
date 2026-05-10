@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="styles.css" />
+    <link
+      rel="stylesheet"
+      href="node_modules/bootstrap/dist/css/bootstrap.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="node_modules/@fortawesome/fontawesome-free/css/all.min.css"
+    />
+    <title>kanban</title>
+  </head>
+  <body>
+    <!-- navBar -->
+    <div class="navbar py-3 position-sticky top-0 start-0 end-0">
+      <div class="container">
+        <div
+          class="icon text-white d-flex flex-row align-items-center column-gap-2"
+        >
+          <i class="fa-solid fa-table-columns fs-3"></i>
+          <p class="m-0 fw-bold fs-4">kanban</p>
+        </div>
+        <div class="rightSide">
+          <button id="addBtn" class="btn add-btn">
+            <i class="fa-solid fa-plus text-white"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+    <!-- --- -->
+
+    <!-- addBox -->
+    <div
+      id="addBox"
+      class="addBox position-absolute top-0 bottom-0 start-0 end-0 z-2 d-flex justify-content-center align-items-center d-none"
+    >
+      <div class="box bg-white rounded-4 p-3 d-flex flex-column w-30">
+        <div
+          class="boxTitle d-flex flex-row justify-content-between pb-2 border-bottom"
+        >
+          <p class="m-0 fw-bold fs-5">Create New Task</p>
+          <button id="addBoxCloseBtn" class="btn close-btn">
+            <i class="fa-solid fa-x"></i>
+          </button>
+        </div>
+        <form id="boxForm" class="boxForm pt-3">
+          <div class="row mb-3">
+            <div class="col">
+              <label for="addTaskName" class="form-label text-capitalize"
+                ><i class="fa-solid fa-heading me-2 text-secondary"></i>Task
+                title <span class="text-danger">*</span></label
+              >
+              <input
+                type="text"
+                class="form-control"
+                id="addTaskName"
+                placeholder="What needs to be done?"
+              />
+              <p class="inputError d-none text-danger m-0 mt-2 text-capitalize"><i class="fa-solid fa-triangle-exclamation fs-7"></i>name must be at least 3 characters</p>
+              <p class="emptyError d-none text-danger m-0 mt-2 text-capitalize"><i class="fa-solid fa-triangle-exclamation fs-7"></i>task name cannot be empty</p>
+            </div>
+          </div>
+          <div class="row mb-3">
+            <div class="col">
+              <label for="addTaskPriority" class="form-label text-capitalize"
+                ><i class="fa-solid fa-flag me-2 text-secondary"></i
+                >priority</label
+              >
+              <select
+                id="addTaskPriority"
+                class="form-select"
+                aria-label="Default select example"
+              >
+                <option value="low">low</option>
+                <option value="medium" selected>medium</option>
+                <option value="high">high</option>
+              </select>
+            </div>
+            <div class="col">
+              <label for="addTaskDate" class="form-label text-capitalize"
+                ><i class="fa-solid fa-calendar me-2 text-secondary"></i>due
+                date</label
+              >
+              <input type="date" class="form-control" id="addTaskDate" />
+            </div>
+          </div>
+          <div class="mb-4">
+            <label for="addTaskDesc" class="form-label"
+              ><i class="fa-solid fa-align-left me-2 text-secondary"></i
+              >Description</label
+            >
+            <textarea
+              class="form-control fixed-text-area"
+              id="addTaskDesc"
+              placeholder="Add more details about this task..."
+            ></textarea>
+          </div>
+          <div class="row g-3 gap-3">
+            <button
+              id="addBoxCancelBtn"
+              class="btn cancel-btn col text-capitalize "
+            >
+              cancel
+            </button>
+            <button
+              type="button"
+              id="addBoxSubmitBtn"
+              class="btn add-btn col text-capitalize text-white"
+            >
+              <i class="fa-solid fa-plus"></i>add task
+            </button>
+            <button
+            type="button"
+              id="addBoxEditBtn"
+              class="btn edit-btn col text-capitalize text-white d-none"
+            >
+              <i class="fa-solid fa-pen"></i>edit task
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+    <!-- --- -->
+
+    <!-- mainBody -->
+    <div class="main">
+      <div class="container py-5">
+        <div class="row gap-4 g-3">
+          <div class="toDoBox box bg-white col-md col-sm-12 rounded-3 p-3">
+            <div
+              class="boxTitle d-flex flex-row align-items-center column-gap-2"
+            >
+              <div class="icon bg-secondary-subtle rounded-3 p-2">
+                <i class="fa-solid fa-clipboard-list text-secondary"></i>
+              </div>
+              <div class="iconDesc d-flex flex-column row-gap-0">
+                <p class="m-0 fw-bold fs-5">To Do</p>
+                <p id="toDoCount" class="m-0 fs-7 text-secondary">
+                    
+                </p>
+              </div>
+            </div>
+            <div id="toDoBoxContent" class="boxContent">
+
+            </div>
+          </div>
+          <div class="progressBox box bg-white col-md col-sm-12 rounded-3 p-3">
+            <div
+              class="boxTitle d-flex flex-row align-items-center column-gap-2"
+            >
+              <div class="icon bg-warning-subtle rounded-3 p-2">
+                <i class="fa-solid fa-spinner text-warning"></i>
+              </div>
+              <div class="iconDesc d-flex flex-column row-gap-0">
+                <p class="m-0 fw-bold fs-5">In Progress</p>
+                <p id="inProgCount" class="m-0 fs-7 text-secondary">
+
+                </p>
+              </div>
+            </div>
+            <div id="inProgressBoxContent" class="boxContent">
+
+            </div>
+          </div>
+          <div class="completedBox box bg-white col-md col-sm-12 rounded-3 p-3">
+            <div
+              class="boxTitle d-flex flex-row align-items-center column-gap-2"
+            >
+              <div class="icon bg-success-subtle rounded-3 p-2">
+                <i class="fa-solid fa-circle-check text-success"></i>
+              </div>
+              <div class="iconDesc d-flex flex-column row-gap-0">
+                <p class="m-0 fw-bold fs-5">Completed</p>
+                <p id="completedCount" class="m-0 fs-7 text-secondary">
+
+                </p>
+              </div>
+            </div>
+            <div id="completedBoxContent" class="boxContent">
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- --- -->
+
+    <!-- Footer -->
+    <div class="d-flex justify-content-center bg-dark text-secondary py-3">
+      <p class="m-0">
+        Made with <i class="fa-solid fa-heart fa-beat-fade text-danger"></i> by
+        Route Academy
+      </p>
+    </div>
+    <!-- --- -->
+
+    <script src="node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="index.js"></script>
+  </body>
+</html>
